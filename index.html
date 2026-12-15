@@ -2,160 +2,342 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>하회지점 · 서비스 종료 안내</title>
-<meta name="theme-color" content="#F37321">
+<meta name="viewport" content="width=794, user-scalable=yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="보장분석">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="하회지점">
+<title>컨설팅 후 보장자산 변동 내역 (작성용)</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; }
-  body {
-    background: radial-gradient(ellipse at center, #1a0f2e 0%, #0a0a0a 70%);
-    color: white;
-    font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    min-height: 100vh;
-  }
-  .card {
-    max-width: 400px;
-    width: 100%;
-    text-align: center;
-    position: relative;
-  }
-  .glow {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 320px; height: 320px;
-    background: radial-gradient(circle, rgba(252,211,77,0.18) 0%, transparent 65%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .content {
-    position: relative;
-    z-index: 1;
-    padding: 40px 28px 36px;
-    background: linear-gradient(160deg, rgba(26,26,26,0.9) 0%, rgba(45,27,78,0.7) 100%);
-    border: 1px solid rgba(252,211,77,0.25);
-    border-radius: 24px;
-    box-shadow:
-      0 20px 60px rgba(0,0,0,0.6),
-      0 0 40px rgba(252,211,77,0.08);
-    backdrop-filter: blur(10px);
-  }
-  .emoji {
-    font-size: 64px;
-    line-height: 1;
-    filter: drop-shadow(0 8px 24px rgba(252,211,77,0.35));
-    animation: floatY 3s ease-in-out infinite;
-  }
-  @keyframes floatY {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  .tag {
-    font-size: 10.5px;
-    font-weight: 900;
-    color: #FCD34D;
-    letter-spacing: 0.3em;
-    margin-top: 20px;
-  }
-  h1 {
-    font-size: 26px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    margin-top: 8px;
-    line-height: 1.3;
-    background: linear-gradient(135deg, #FFF8DC 0%, #FCD34D 60%, #D97706 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .divider {
-    width: 44px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #FCD34D, transparent);
-    margin: 22px auto;
-    opacity: 0.7;
-  }
-  .msg {
-    font-size: 15px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.85);
-    letter-spacing: -0.02em;
-    line-height: 1.7;
-  }
-  .msg .strong {
-    font-weight: 900;
-    color: white;
-  }
-  .msg .highlight {
-    color: #FCD34D;
-    font-weight: 900;
-  }
-  .comeback {
-    margin-top: 24px;
-    padding: 14px 16px;
-    background: rgba(252,211,77,0.08);
-    border: 1px dashed rgba(252,211,77,0.4);
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 800;
-    color: #FCD34D;
-    letter-spacing: -0.02em;
-  }
-  .comeback .v2 {
-    display: inline-block;
-    background: linear-gradient(135deg, #FCD34D, #F37321);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 18px;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-  }
-  .signature {
-    margin-top: 26px;
-    font-size: 11px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.4);
-    letter-spacing: -0.01em;
-  }
-  .signature .brand {
-    color: rgba(252,211,77,0.7);
-    font-weight: 900;
-    letter-spacing: 0.05em;
-  }
+/* 폰트: LIFEPLUS Bold (기기에 설치돼 있으면 적용, 임베드 시 어디서든 적용) */
+@font-face{font-family:'LP-Bold';src:local('LIFEPLUS Bold'),local('LIFEPLUS-Bold'),local('LIFEPLUSBold'),local('라이프플러스 Bold');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'LP-Bold','LIFEPLUS Bold','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;word-break:keep-all}
+b,.b,th,.title,.btn{font-family:'LP-Bold','LIFEPLUS Bold','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;font-weight:700}
+:root{--gold:#E3A94A;--goldl:#FBF3DC;--yel:#FBF6E8;--line:#CDC2AA;--navy:#1B2A47;--blue:#1236E0;--red:#D3150F}
+html{background:#d8d8d8}
+body{width:794px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:9;background:#222;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:6px;padding:8px 12px;font-size:13px;background:#F37321;color:#fff;cursor:pointer}
+.btn.g{background:#555}.btn.bl{background:#1236E0}.btn.rd{background:#D3150F}.btn.bk{background:#000;border:1px solid #888}
+.bar span{color:#ddd;font-size:12px;margin-left:4px}
+.page{width:794px;height:1123px;background:#fff;padding:22px 24px 18px;overflow:hidden;position:relative;margin:0 auto}
+.title{background:linear-gradient(180deg,#2C4066,#11213A);color:#fff;border-bottom:3px solid var(--gold);border-radius:6px 6px 0 0;text-align:center;font-size:30px;padding:6px 0 7px;letter-spacing:1px;line-height:1.2}
+.title em{font-style:normal;color:#F0CE93}
+table{border-collapse:collapse;width:100%;table-layout:fixed;border:1.5px solid var(--navy)}
+td,th{border:1px solid var(--line);text-align:center;vertical-align:middle;font-size:13px;line-height:1.25;padding:2px 3px}
+th{background:var(--navy);color:#fff;font-size:13px;height:30px}
+th.new{background:var(--gold);color:var(--navy)}
+.main td.item{background:#F4EFE2;color:var(--navy);font-size:12.5px;font-weight:700;font-family:'LP-Bold','Malgun Gothic',sans-serif !important}
+.main td.v{font-size:14.5px;letter-spacing:-.2px}
+.main td.n{background:var(--goldl)}
+.main td.d{text-align:left;font-size:11.5px;padding:2px 6px;line-height:1.3}
+.main tr.r td{height:29px}
+.arr{font-size:18px;cursor:pointer;user-select:none;font-weight:700;font-family:'LP-Bold',sans-serif !important}
+.up{color:var(--blue)}.dn{color:var(--red)}.eq{color:#000}
+.tot td{height:38px;background:var(--goldl);font-weight:700}
+.tot td.k{background:var(--navy);color:#F0CE93;font-size:20px;font-family:'LP-Bold',sans-serif !important;border-right:1px solid var(--line)}
+.tot td.s{background:var(--goldl);color:var(--navy);font-size:11px;padding:2px 4px;line-height:1.3}
+.tot .sub{background:var(--gold);color:var(--navy);font-size:11px;height:15px;padding:0}
+.tot td.big{font-size:17px;background:#fff}
+.gap{height:12px}
+.cmp th{height:40px;font-size:22px}
+.cmp th.after{background:var(--gold);color:var(--navy)}
+.cmp td{height:38px}
+.cmp td.k{background:#F4EFE2;color:var(--navy);font-size:20px;font-family:'LP-Bold',sans-serif !important;font-weight:700}
+.cmp td.v{font-size:19px}
+.cmp td.after{background:var(--goldl);color:var(--blue);font-weight:700}
+.pts{margin-top:8px;border:1px solid var(--line);border-left:5px solid var(--gold);background:var(--yel);border-radius:4px;padding:6px 10px}
+.pt{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.4;padding:1px 0}
+.pt i{color:#B07A1C;font-style:normal;font-family:'LP-Bold',sans-serif !important;min-width:20px;font-size:17px}
+.pt div{flex:1;min-height:24px}
+td.v>div,.big>div,.cmp td.v>div,th>div{white-space:nowrap;overflow:hidden}
+[contenteditable]{outline:none;cursor:text}
+[contenteditable]:hover{background:rgba(255,230,0,.18)}
+[contenteditable]:focus{background:rgba(255,230,0,.35);box-shadow:inset 0 0 0 1.5px #F37321}
+[data-ph]:empty::before{content:attr(data-ph);color:#c4c4c4;font-weight:400;pointer-events:none}
+.cmp td.after[data-ph]:empty::before{color:#cdb98a}
+th [data-ph]:empty::before{color:#9fb0cf}
+th.new [data-ph]:empty::before{color:#7a5a1c}
+.tot [data-ph]:empty::before{color:#a89a78}
+body.cap [data-ph]:empty::before{content:''}
+body.cap [contenteditable]{background:none !important;box-shadow:none !important}
+@page{size:210mm 297mm;margin:0}
+@media print{
+  html{background:#fff}
+  body{width:210mm;margin:0}
+  .bar{display:none}
+  .page{width:210mm;height:297mm;padding:7mm 8mm 5mm;margin:0;page-break-after:avoid}
+  [data-ph]:empty::before{content:''}
+  [contenteditable]:hover,[contenteditable]:focus{background:none;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="glow"></div>
-    <div class="content">
-      <div class="emoji">🙏</div>
-      <div class="tag">SERVICE CLOSED</div>
-      <h1>서비스가 종료되었습니다</h1>
-      <div class="divider"></div>
-      <div class="msg">
-        <div><span class="strong">그동안의 성원에</span></div>
-        <div><span class="highlight">진심으로 감사드립니다.</span></div>
-      </div>
-      <div class="comeback">
-        재정비 후<br>
-        <span class="v2">VERSION 2</span>로 돌아오겠습니다
-      </div>
-      <div class="signature">
-        HAHOE BRANCH<br>
-        <span class="brand">심현우 지점장</span>
-      </div>
-    </div>
+
+<div class="bar">
+  <button class="btn" onclick="fillExample()">예시 채우기</button>
+  <button class="btn g" onclick="clearAll()">전부 지우기</button>
+  <button class="btn" onclick="shareImage()">이미지로 보내기</button>
+  <button class="btn g" onclick="window.print()">인쇄 / PDF</button>
+  <span>글자색(설명·요점 칸에서 글씨 드래그 후)</span>
+  <button class="btn bl" onmousedown="event.preventDefault()" onclick="color('#1236E0')">파랑</button>
+  <button class="btn rd" onmousedown="event.preventDefault()" onclick="color('#D3150F')">빨강</button>
+  <button class="btn bk" onmousedown="event.preventDefault()" onclick="color('#000000')">검정</button>
+</div>
+
+<div class="page" id="page">
+  <div class="title">컨설팅 후 보장자산 변동 내역</div>
+
+  <table class="main" style="margin-top:4px">
+    <colgroup>
+      <col style="width:126px"><col style="width:96px"><col style="width:96px"><col style="width:34px"><col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th>보장자산 비교</th>
+        <th><div contenteditable="true" data-k="h_old" data-ph="기존 보험사" style="font-size:12px;line-height:1.2"></div></th>
+        <th class="new"><div contenteditable="true" data-k="h_new" data-ph="신규 상품" style="font-size:12px;line-height:1.2"></div></th>
+        <th>증감</th>
+        <th>설명</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+    <tfoot>
+      <tr class="tot">
+        <td class="k" rowspan="2">총 보험료</td>
+        <td class="sub">기존</td>
+        <td class="sub">신규</td>
+        <td class="s" colspan="2" rowspan="2"><div contenteditable="true" data-k="t_desc" data-ph="총평 한 줄 (예: 비싼 특약 → 가성비 특약 / 보장자산UP / 환급률UP)" style="text-align:center"></div></td>
+      </tr>
+      <tr class="tot">
+        <td class="big"><div contenteditable="true" data-k="t_old" data-ph="0원" data-num="1"></div></td>
+        <td class="big"><div contenteditable="true" data-k="t_new" data-ph="0원" data-num="1" style="color:var(--red)"></div></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="gap"></div>
+
+  <table class="cmp">
+    <colgroup><col style="width:150px"><col><col></colgroup>
+    <thead>
+      <tr><th style="background:#fff;border:1px solid var(--line)"></th><th>컨설팅 전</th><th class="after">컨설팅 후</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">보험료</td>
+        <td class="v"><div contenteditable="true" data-k="c1_b" data-ph="월 보험료" data-num="1"></div></td>
+        <td class="v after"><div contenteditable="true" data-k="c1_a" data-ph="월 보험료" data-num="1"></div></td></tr>
+      <tr><td class="k">납입기간</td>
+        <td class="v"><div contenteditable="true" data-k="c2_b" data-ph="예) 30년 갱신 + 20년 비갱신"></div></td>
+        <td class="v after"><div contenteditable="true" data-k="c2_a" data-ph="예) 20년납 100세만기"></div></td></tr>
+      <tr><td class="k" style="font-size:17px">총 납입 보험료</td>
+        <td class="v"><div contenteditable="true" data-k="c3_b" data-ph="총 납입 보험료"></div></td>
+        <td class="v after"><div contenteditable="true" data-k="c3_a" data-ph="총 납입 보험료"></div></td></tr>
+      <tr><td class="k">환급금</td>
+        <td class="v"><div contenteditable="true" data-k="c4_b" data-ph="현 시점 환급금"></div></td>
+        <td class="v after"><div contenteditable="true" data-k="c4_a" data-ph="만기 시점 환급금"></div></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pts">
+    <div class="pt"><i>1.</i><div contenteditable="true" data-k="p1" data-ph="요점 1 (예: 월납 보험료가 기존 ○○원에서 ○○원으로 감소!)"></div></div>
+    <div class="pt"><i>2.</i><div contenteditable="true" data-k="p2" data-ph="요점 2"></div></div>
+    <div class="pt"><i>3.</i><div contenteditable="true" data-k="p3" data-ph="요점 3"></div></div>
+    <div class="pt"><i>4.</i><div contenteditable="true" data-k="p4" data-ph="요점 4"></div></div>
+    <div class="pt"><i>5.</i><div contenteditable="true" data-k="p5" data-ph="요점 5"></div></div>
   </div>
+</div>
+
+<script>
+var ROWS = 20;
+var tb = document.getElementById('rows');
+for (var i = 0; i < ROWS; i++) {
+  var tr = document.createElement('tr'); tr.className = 'r';
+  tr.innerHTML =
+    '<td class="item"><div contenteditable="true" data-k="i'+i+'" data-ph="'+(i==0?'담보명':'')+'"></div></td>' +
+    '<td class="v"><div contenteditable="true" data-k="o'+i+'" data-ph="'+(i==0?'0':'')+'" data-num="1"></div></td>' +
+    '<td class="v n"><div contenteditable="true" data-k="n'+i+'" data-ph="'+(i==0?'0':'')+'" data-num="1"></div></td>' +
+    '<td><span class="arr eq" data-a="'+i+'" data-mode="auto"></span></td>' +
+    '<td class="d"><div contenteditable="true" data-k="d'+i+'" data-ph="'+(i==0?'설명 입력':'')+'"></div></td>';
+  tb.appendChild(tr);
+}
+
+function num(s){ s=(s||'').replace(/[,\s원]/g,''); return /^\d+$/.test(s) ? parseInt(s,10) : null; }
+function isDash(s){ s=(s||'').trim(); return s==='' || s==='-' || s==='–' || s==='—'; }
+
+function refreshRow(i){
+  var o = q('o'+i), n = q('n'+i), a = document.querySelector('[data-a="'+i+'"]');
+  var ot = o.innerText.trim(), nt = n.innerText.trim();
+  var mode = a.getAttribute('data-mode'), cls='eq', ch='';
+  if (mode==='up'){cls='up';ch='↑';}
+  else if (mode==='dn'){cls='dn';ch='↓';}
+  else if (mode==='eq'){cls='eq';ch='−';}
+  else {
+    var ov = num(ot), nv = num(nt);
+    var oEmpty = isDash(ot), nEmpty = isDash(nt);
+    if (oEmpty && nEmpty){cls='eq';ch='';}
+    else if (oEmpty && nv!==null){cls='up';ch='↑';}
+    else if (nEmpty && ov!==null){cls='dn';ch='↓';}
+    else if (ov!==null && nv!==null){ if(nv>ov){cls='up';ch='↑';} else if(nv<ov){cls='dn';ch='↓';} else {cls='eq';ch='−';} }
+  }
+  a.className = 'arr '+cls; a.textContent = ch;
+  n.style.color = cls==='up' ? 'var(--blue)' : cls==='dn' ? 'var(--red)' : '#000';
+  n.style.fontWeight = '700';
+}
+function q(k){ return document.querySelector('[data-k="'+k+'"]'); }
+
+function fmt(el){
+  var t = el.innerText.trim();
+  if (/^[\d,]+$/.test(t) && t.replace(/,/g,'')!=='') {
+    el.textContent = Number(t.replace(/,/g,'')).toLocaleString('en-US');
+  }
+}
+
+/* 증감 화살표 클릭: 자동 → ↑ → ↓ → − → 자동 */
+document.addEventListener('click', function(e){
+  var a = e.target.closest('.arr'); if(!a) return;
+  var order = ['auto','up','dn','eq'];
+  var m = order[(order.indexOf(a.getAttribute('data-mode'))+1)%4];
+  a.setAttribute('data-mode', m);
+  refreshRow(a.getAttribute('data-a')); save();
+});
+
+/* 입력 처리 */
+document.addEventListener('input', function(e){
+  var el = e.target; if(!el.matches || !el.matches('[contenteditable]')) return;
+  if (el.textContent.trim()==='') el.innerHTML='';
+  if (el.parentElement.matches('td.v,.big,th')) fit(el);
+  var k = el.getAttribute('data-k')||'';
+  if (/^[on]\d+$/.test(k)) refreshRow(k.slice(1));
+  save();
+});
+document.addEventListener('focusout', function(e){
+  var el = e.target; if(!el.matches || !el.matches('[data-num]')) return;
+  fmt(el); if (el.parentElement.matches('td.v,.big,th')) fit(el);
+  var k = el.getAttribute('data-k')||'';
+  if (/^[on]\d+$/.test(k)) refreshRow(k.slice(1));
+  save();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key==='Enter' && e.target.matches && e.target.matches('[contenteditable]')) {
+    e.preventDefault();
+    var all = [].slice.call(document.querySelectorAll('[contenteditable]'));
+    var nx = all[all.indexOf(e.target)+1]; if(nx) nx.focus();
+  }
+});
+document.addEventListener('paste', function(e){
+  if(!(e.target.matches && e.target.matches('[contenteditable]'))) return;
+  e.preventDefault();
+  var t = (e.clipboardData||window.clipboardData).getData('text').replace(/[\r\n]+/g,' ');
+  document.execCommand('insertText', false, t);
+});
+
+
+/* 숫자·짧은 칸: 길어지면 줄바꿈 대신 글자 크기 자동 축소 */
+function fit(el){
+  if(!el.dataset.base){ el.dataset.base=parseFloat(getComputedStyle(el).fontSize); }
+  var f=parseFloat(el.dataset.base); el.style.fontSize=f+'px';
+  while(el.scrollWidth>el.clientWidth+1 && f>7){ f-=0.5; el.style.fontSize=f+'px'; }
+}
+function fitAll(){ document.querySelectorAll('td.v>div,.big>div,th>div').forEach(fit); }
+
+/* 이미지로 보내기: 양식을 PNG로 만들어 공유창(카톡 등)으로 전달 */
+function shareImage(){
+  if (typeof html2canvas === 'undefined'){ alert('인터넷 연결을 확인해 주세요.'); return; }
+  if (document.activeElement) document.activeElement.blur();
+  document.body.classList.add('cap');
+  html2canvas(document.getElementById('page'), {scale:2, backgroundColor:'#ffffff', useCORS:true}).then(function(cv){
+    document.body.classList.remove('cap');
+    cv.toBlob(function(blob){
+      var file = new File([blob], '보장자산_변동내역.png', {type:'image/png'});
+      if (navigator.canShare && navigator.canShare({files:[file]})) {
+        navigator.share({files:[file], title:'컨설팅 후 보장자산 변동 내역'}).catch(function(){});
+      } else {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '보장자산_변동내역.png';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+    }, 'image/png');
+  }).catch(function(){ document.body.classList.remove('cap'); alert('이미지 만들기에 실패했어요. 다시 눌러주세요.'); });
+}
+
+function color(c){ document.execCommand('foreColor', false, c); save(); }
+
+/* 저장 / 복원 (이 기기 브라우저에 자동 저장) */
+var KEY='consult_bojang_v1';
+function save(){
+  try{
+    var d={}, m={};
+    document.querySelectorAll('[data-k]').forEach(function(el){ d[el.getAttribute('data-k')] = el.innerHTML; });
+    document.querySelectorAll('[data-a]').forEach(function(a){ m[a.getAttribute('data-a')] = a.getAttribute('data-mode'); });
+    localStorage.setItem(KEY, JSON.stringify({d:d,m:m}));
+  }catch(e){}
+}
+function load(){
+  try{
+    var s = JSON.parse(localStorage.getItem(KEY)||'null'); if(!s) return;
+    for (var k in s.d){ var el=q(k); if(el) el.innerHTML = s.d[k]; }
+    for (var i in s.m){ var a=document.querySelector('[data-a="'+i+'"]'); if(a) a.setAttribute('data-mode', s.m[i]); }
+  }catch(e){}
+}
+
+function setAll(d, modes){
+  document.querySelectorAll('[data-k]').forEach(function(el){ el.innerHTML = ''; });
+  document.querySelectorAll('[data-a]').forEach(function(a){ a.setAttribute('data-mode','auto'); });
+  for (var k in d){ var el=q(k); if(el) el.innerHTML = d[k]; }
+  if (modes) for (var i in modes){ var a=document.querySelector('[data-a="'+i+'"]'); if(a) a.setAttribute('data-mode', modes[i]); }
+  for (var r=0;r<ROWS;r++) refreshRow(r);
+  fitAll(); save();
+}
+function clearAll(){
+  if(!confirm('작성한 내용을 전부 지울까요?')) return;
+  setAll({});
+}
+
+function fillExample(){
+  var B = function(t){return '<font color="#1236E0">'+t+'</font>';};
+  var R = function(t){return '<font color="#D3150F">'+t+'</font>';};
+  var ex = [
+    ['일반사망','90,000,000','100,000,000','종신사망보장 → 70세만기 정기사망으로 '+B('보험료↓ & 보장금액↑')],
+    ['암진단자금','100,000,000','50,000,000','암진단자금을 반으로 줄이고, '+B('가성비 있는 암특약 추가보완')],
+    ['유사암진단자금','20,000,000','10,000,000','유사암 진단자금을 반으로 줄이고, '+B('가성비 있는 암특약 추가보완')],
+    ['항암약물 방사선','1,000,000','75,000,000','암치료비의 60%를 차지하는 '+B('항암약물&방사선 총 7,500만원 보완')],
+    ['표적항암치료','50,000,000','50,000,000','표적항암치료제는 '+B('갱신 → 비갱신')+' & 보장자산은 동일하게 보완'],
+    ['특정항암호르몬','1,000,000','-','갱신특약 & 금액적으로 큰 메리트가 없는 특약'],
+    ['갑상선호르몬','500,000','-','갱신특약 & 금액적으로 큰 메리트가 없는 특약'],
+    ['뇌혈관질환진단','30,000,000','30,000,000','보장자산은 동일하지만 진단자금 대비 '+B('보험료는 40% 절감')],
+    ['허혈성심혈관질환진단','30,000,000','30,000,000','보장자산은 동일하지만 진단자금 대비 '+B('보험료는 40% 절감')],
+    ['특정 뇌심 진단','10,000,000','-','특정 뇌심 대신에 뇌출혈 & 뇌경색 진단자금 1,000만원 UP'],
+    ['뇌출혈진단','20,000,000','30,000,000','특정 뇌심 진단자금을 대체하여 가장 위험도가 높은 진단자금 보완'],
+    ['급성심근경색 진단','20,000,000','30,000,000','특정 뇌심 진단자금을 대체하여 가장 위험도가 높은 진단자금 보완'],
+    ['뇌혈관 산정특례','-','20,000,000',B('산정특례는 연간 1회를 지급!')+' → 받고 또 받을 수 있는 진단자금!'],
+    ['심혈관 산정특례','-','20,000,000',B('산정특례는 연간 1회를 지급!')+' → 받고 또 받을 수 있는 진단자금!'],
+    ['상해후유장해','10,000,000','30,000,000','후유장해는 장해율 %에 따라 지급! 때문에 '+B('3,000만원 이상은 필수!')],
+    ['질병후유장해','1,000,000','30,000,000','후유장해는 장해율 %에 따라 지급! 때문에 '+B('3,000만원 이상은 필수!')],
+    ['죽상경화증 진단','-','5,000,000','모든 '+B('혈관질환의 선행질환')+'으로 동맥이 막히는 죽상경화증 보완'],
+    ['부정맥 진단','-','20,000,000','심혈관 > 허혈성심혈관 / '+B('부정맥은 심혈관질환의 30%')+'를 차지'],
+    ['심부전 진단','-','20,000,000','심혈관 > 허혈성심혈관 / '+B('심부전은 심혈관질환의 9%')+'를 차지']
+  ];
+  var d = {h_old:'알리안츠,KB,메리츠', h_new:'평생친구 어른이',
+    t_old:'235,056원', t_new:'230,746원',
+    t_desc:'비싼 특약 → 가성비 특약 / 보장자산UP / 환급률UP / 갱신특약 → 비갱신',
+    c1_b:'290,221원', c1_a:B('265,910원')+'<small style="font-size:12px">(월보험료 10% ↓)</small>',
+    c2_b:'30년 갱신 + 20년 비갱신', c2_a:'20년납 100세만기 ALL비갱신',
+    c3_b:'5,340만 + @(갱신특약 &amp; 실비)', c3_a:'5,537만 + @(실비)',
+    c4_b:'현 시점 7,018,534원', c4_a:'만기 시점 48,543,490원',
+    p1:'월납 보험료는 기존 '+R('290,221원')+'에서 '+B('10% 낮춘 265,910원')+'으로 월보험료 감소!',
+    p2:'기존 갱신 + 비갱신 담보를 '+B('모두 일괄 비갱신')+'으로 전환!',
+    p3:'총 납입 보험료는 '+R('200만원 증가')+'했지만, '+B('감액으로 인해 700만원의 환급금')+'이 발생!',
+    p4:'만기시점 '+B('환급률이 87.6%')+'로 기존의 보험보다 환급률도 UP!',
+    p5:'보장자산은 위 표에서 보시는 것처럼 '+B('기존보다 업그레이드!')
+  };
+  ex.forEach(function(r,i){ d['i'+i]=r[0]; d['o'+i]=r[1]; d['n'+i]=r[2]; d['d'+i]=r[3]; });
+  setAll(d);
+}
+
+load();
+for (var r=0;r<ROWS;r++) refreshRow(r);
+fitAll();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </body>
 </html>
